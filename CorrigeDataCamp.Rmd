@@ -1,0 +1,35 @@
+---
+title: "CorrigeDataCamp"
+author: "Andrés Tamarit Núñez"
+date: "2026-04-17"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Cargar librerías del temario
+
+```{r}
+library(readxl)
+library(writexl)
+```
+
+# Identificar rutas de archivos usando expresiones regulares
+
+## Busco 'puntos.txt' (insensible a mayúsculas) y los justificantes (pdf/png/jpg)
+
+```{r}
+ficheros_puntos <- list.files(path = "data", 
+                             pattern = "puntos\\.txt$", 
+                             full.names = TRUE, 
+                             recursive = TRUE, 
+                             ignore.case = TRUE)
+
+ficheros_justificantes <- list.files(path = "data", 
+                                    pattern = "\\.(pdf|png|jpg)$", 
+                                    full.names = TRUE, 
+                                    recursive = TRUE, 
+                                    ignore.case = TRUE)
+```
