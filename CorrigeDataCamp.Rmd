@@ -33,3 +33,42 @@ ficheros_justificantes <- list.files(path = "data",
                                     recursive = TRUE, 
                                     ignore.case = TRUE)
 ```
+
+# 2. Inicialización vectores para almacenar la información.
+
+```{r}
+apellidos <- c()
+puntos <- c()
+NomFile <- c()
+Puntos_texto <- c()
+```
+
+
+# 3. Bucle para procesar cada entrega
+
+```{r}
+for (ruta in ficheros_puntos) {
+  
+  # Extraer Apellidos
+  # La ruta que voy a usar es: "data/Apellido Alumno_id_fichero/puntos.txt"
+  partes_ruta <- strsplit(ruta, split = "/")[[1]]
+  nombre_carpeta <- partes_ruta[2] 
+  
+  # Extraer la parte del apellido (antes del primer espacio o guion)
+  apellido_alumno <- strsplit(nombre_carpeta, split = " ")[[1]][1]
+  
+  # Leer el fichero puntos.txt
+  lineas <- readLines(ruta, warn = FALSE)
+  puntuacion_raw <- lineas[1] # Primera línea
+  
+  # Extraer solo el número de la cadena
+  puntuacion_num <- as.numeric(gsub("[^0-9]", "", puntuacion_raw))
+  
+  # Rellenar vectores
+  apellidos <- c(apellidos, apellido_alumno)
+  puntos <- c(puntos, puntuacion_num)
+  NomFile <- c(NomFile, basename(ruta))
+  Puntos_texto <- c(Puntos_texto, puntuacion_raw)
+}
+
+```
