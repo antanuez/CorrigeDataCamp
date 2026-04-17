@@ -72,3 +72,41 @@ for (ruta in ficheros_puntos) {
 }
 
 ```
+
+
+# 4. Crear el data frame evalua_df
+
+```{r}
+evalua_df <- data.frame(
+  apellidos = apellidos,
+  puntos = puntos,
+  NomFile = NomFile,
+  Puntos = Puntos_texto,
+  stringsAsFactors = FALSE
+)
+
+# Ordenar por apellido (creciente)
+evalua_df <- evalua_df[order(evalua_df$apellidos), ]
+
+# Guardar primer Excel
+write_xlsx(evalua_df, "NotasRIntermedio.xlsx")
+```
+
+# 5. Combinar con Alumnos Matriculados
+
+```{r}
+alumnos_matriculados <- read_excel("AlumnosTD25_26.xlsx")
+
+# Al darme error con el nombre, he decidido renombrarlo.
+names(alumnos_matriculados)[1] <- "apellidos"
+
+# Usamos merge para el "Left Join" (todos los alumnos matriculados)
+# El campo común debe ser el que identifique al alumno (ej: apellidos o ID)
+AlumnosNotas <- merge(x = alumnos_matriculados, 
+                      y = evalua_df, 
+                      by = "apellidos", 
+                      all.x = TRUE)
+
+# Guardar resultado final
+write_xlsx(AlumnosNotas, "AlumnosNotas.xlsx")
+```
